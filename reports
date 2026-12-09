@@ -1,0 +1,116 @@
+# TradeLens – Business Insights Report
+
+**Prepared by:** Adithya Nandan  
+**Domain:** Financial Analytics and Execution Quality Monitoring  
+**Reporting Period:** August – October 2026  
+**Tools:** SAS, PROC SQL, Power BI and DAX
+
+## 1. Executive Summary
+
+TradeLens was developed to evaluate order execution quality across five NYSE Group market centres using statistical analysis, peer benchmarking and interactive business intelligence dashboards.
+
+The project processed 15 monthly CSV files containing 468 records. Following validation and the exclusion of 58 aggregate records, 410 reporting groups were retained for analytical evaluation.
+
+The analysis identified 77 below-benchmark reporting groups, 14 statistical anomalies and 82 groups requiring further investigation under the implemented review rules.
+
+## 2. Key Performance Indicators
+
+| Metric | Result |
+|---|---:|
+| Market centres analysed | 5 |
+| Raw records processed | 468 |
+| Analytical reporting groups | 410 |
+| Data validation rate | 100% |
+| Average execution time | Approximately 32,180 ms |
+| Median execution time | 324.68 ms |
+| Quote-or-better performance | 87.95% |
+| Price improvement | 22.31% |
+| Average effective spread | 0.14% |
+| Below-benchmark rate | 18.97% |
+| Statistical anomalies | 14 |
+| Anomaly rate | 3.41% |
+| High-priority groups | 9 |
+| Medium-priority groups | 73 |
+| Total investigation groups | 82 |
+
+## 3. Major Analytical Findings
+
+### 3.1 Execution-Time Variability
+
+The average reported execution time was approximately 99 times higher than the median. This substantial difference suggests a strongly right-skewed distribution potentially influenced by unusually slow reporting groups and differences between order types.
+
+Median-based performance measures should therefore complement conventional mean-based analysis.
+
+### 3.2 Market Benchmark Performance
+
+Of the 410 reporting groups, 158 performed above benchmark, 171 demonstrated mixed performance, 77 performed below benchmark and four had insufficient benchmark data.
+
+Among the 406 evaluable groups, 18.97% were classified as below benchmark.
+
+These findings provide a basis for targeted execution-quality investigations.
+
+### 3.3 Relationship Between Execution Speed and Price Improvement
+
+Spearman correlation analysis identified negative associations between execution time and price improvement.
+
+Market Orders demonstrated a correlation coefficient of -0.55375, while Marketable Limit Orders demonstrated a coefficient of -0.44999.
+
+The findings suggest that slower reported execution performance was associated with lower price improvement within the analysed groups.
+
+However, correlation does not establish a causal relationship.
+
+### 3.4 Statistical Anomaly Detection
+
+The IQR-based anomaly detection methodology identified 14 statistically unusual reporting groups, representing an anomaly rate of 3.41%.
+
+These groups can be reviewed against their peer performance and execution-time thresholds to identify potential operational explanations.
+
+### 3.5 Investigation Prioritization
+
+The investigation framework identified nine high-priority and 73 medium-priority reporting groups.
+
+Together, these represented 20% of the analytical dataset.
+
+The priority classification enables analysts to concentrate investigative efforts on selected reporting groups instead of manually reviewing the entire dataset.
+
+## 4. Business Recommendations
+
+| Recommendation | Purpose | Priority |
+|---|---|---|
+| Investigate nine high-priority groups | Identify potential causes of unusual performance | High |
+| Monitor median execution time | Reduce the influence of extreme values on performance interpretation | High |
+| Analyse below-benchmark categories | Identify comparative execution weaknesses | High |
+| Separate analysis by order type and size | Improve the validity of market comparisons | High |
+| Monitor price improvement alongside execution speed | Provide a balanced execution-quality assessment | Medium |
+| Automate monthly reporting | Support continuous performance monitoring | Medium |
+| Expand historical data coverage | Improve trend analysis and statistical reliability | Medium |
+
+## 5. Business Value
+
+TradeLens demonstrates how regulatory execution-quality reports can be transformed into an analytical monitoring system.
+
+The project provides a repeatable data-processing workflow, statistical performance evaluation, dynamic reporting and structured investigation priorities.
+
+Potential business applications include execution-quality monitoring, operational performance analysis, exception reporting and financial analytics.
+
+## 6. Limitations
+
+The analysis covers only three reporting months and five market centres. The underlying data consists of aggregated reporting groups rather than individual transactions.
+
+Dashboard averages are category-level summaries and should not be interpreted as transaction-weighted exchange-wide performance measures.
+
+Differences in order types, order sizes and stock categories may influence overall market comparisons.
+
+The data validation rate reflects the implemented validation checks and does not guarantee absolute data accuracy.
+
+Statistical anomalies and investigation priorities do not establish fraud, regulatory violations or financial loss.
+
+No actual operational cost savings or financial benefits have been measured.
+
+## 7. Conclusion
+
+TradeLens successfully demonstrates an end-to-end financial analytics workflow using SAS and Power BI.
+
+Through automated data processing, statistical analysis, peer benchmarking, anomaly detection and interactive dashboards, the project converts complex execution-quality data into interpretable performance indicators and structured investigation recommendations.
+
+The framework can be extended to additional reporting periods and more advanced statistical monitoring techniques.
