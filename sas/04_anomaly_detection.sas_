@@ -1,0 +1,511 @@
+%let root=/home/u64603636/TradeLens;
+
+libname tl "&root./processed";
+
+ods graphics on;
+
+
+proc means data=tl.trade_analysis
+    nway noprint;
+
+    where not missing(log_execution_time);
+
+    class OrderType Sp500 OrderSize;
+
+    var log_execution_time;
+
+    output out=tl.iqr_statistics
+        (drop=_TYPE_ _FREQ_)
+
+        n=sample_n
+        q1=q1
+        median=median_time
+        q3=q3;
+
+run;
+
+title 'TradeLens Quartile Statistics';
+
+proc print data=tl.iqr_statistics noobs;
+run;
+
+title;
+data tl.iqr_bounds;
+
+    set tl.iqr_statistics;
+
+    iqr=q3-q1;
+
+    lower_bound=q1-(1.5*iqr);
+
+    upper_bound=q3+(1.5*iqr);
+
+    /* Convert back to milliseconds */
+
+    threshold_ms=exp(upper_bound)-1;
+
+run;
+
+title 'TradeLens Anomaly Thresholds';
+
+proc print data=tl.iqr_bounds noobs;
+run;
+
+title;
+proc sql;
+
+    create table work.anomaly_base as
+
+    select a.*,
+
+           b.sample_n,
+           b.q1,
+           b.q3,
+           b.iqr,
+           b.lower_bound,
+           b.upper_bound,
+           b.threshold_ms
+
+    from tl.benchmark_analysis as a
+
+    left join tl.iqr_bounds as b
+
+    on a.OrderType=b.OrderType
+
+    and a.Sp500=b.Sp500
+
+    and a.OrderSize=b.OrderSize;
+
+quit;
+data tl.trade_final;
+
+    set work.anomaly_base;
+
+    length anomaly_status $25
+           review_priority $20;
+
+    anomaly_flag=.;
+
+    /* Check whether sufficient data exists */
+
+    if missing(log_execution_time)
+       or missing(sample_n)
+       or sample_n < 8
+       or missing(iqr)
+       or missing(upper_bound)
+       or iqr <= 0
+
+    then anomaly_status='Insufficient data';
+
+    /* Detect unusually slow execution */
+
+    else if log_execution_time > upper_bound
+
+    then do;
+
+        anomaly_flag=1;
+
+        anomaly_status='Slow execution outlier';
+
+    end;
+
+    else do;
+
+        anomaly_flag=0;
+
+        anomaly_status='Not flagged';
+
+    end;
+
+    /* Calculate excess execution time */
+
+    if not missing(anomaly_flag) then
+        excess_time_ms=
+            max(0,execution_time_ms-threshold_ms);
+
+    /* Assign business review priority */
+
+    if anomaly_flag=1 and
+       performance_status='Below Benchmark'
+
+    then review_priority='High';
+
+    else if anomaly_flag=1 or
+            performance_status='Below Benchmark'
+
+    then review_priority='Medium';
+
+    else if missing(anomaly_flag) or
+        performance_status='Insufficient Benchmark Data'
+
+    then review_priority='Insufficient data';
+
+    else review_priority='Low';
+
+run;
+proc sort data=tl.trade_final
+    out=tl.detected_anomalies;
+
+    where anomaly_flag=1;
+
+    by descending excess_time_ms;
+
+run;
+
+title 'TradeLens Detected Execution Anomalies';
+
+proc print data=tl.detected_anomalies(obs=10)
+    noobs;
+
+    var market
+        report_month
+        stock_category
+        order_category
+        order_type_name
+        execution_time_ms
+        threshold_ms
+        excess_time_ms
+        review_priority;
+
+    format execution_time_ms
+           threshold_ms
+           excess_time_ms 12.3;
+
+run;
+
+title;
+title 'TradeLens Anomaly Distribution';
+
+proc sgplot data=tl.trade_final;
+
+    vbar market /
+        group=anomaly_status
+        groupdisplay=stack
+        datalabel;
+
+    xaxis label='Market Centre';
+
+    yaxis label='Number of Reporting Groups';
+
+run;
+
+title;
+title 'Step 12 Final Verification';
+
+proc sql;
+
+    select count(*) as total_records,
+
+           sum(case when anomaly_flag=1
+               then 1 else 0 end)
+               as anomaly_records,
+
+           sum(case when anomaly_flag=0
+               then 1 else 0 end)
+               as not_flagged_records,
+
+           sum(case when missing(anomaly_flag)
+               then 1 else 0 end)
+               as insufficient_records,
+
+           sum(case when review_priority='High'
+               then 1 else 0 end)
+               as high_priority_records,
+
+           sum(case when review_priority='Medium'
+               then 1 else 0 end)
+               as medium_priority_records
+
+    from tl.trade_final;
+
+quit;
+
+title;
+title 'TradeLens Review Priority Summary';
+
+proc freq data=tl.trade_final;
+
+    tables anomaly_status
+           review_priority
+           market*review_priority;
+
+run;
+
+title;
+/* STEP 13: RISK SUMMARY */
+
+proc sql;
+
+    create table tl.risk_summary as
+
+    select market,
+
+           count(*) as total_groups,
+
+           count(anomaly_flag)
+               as evaluated_groups,
+
+           sum(case when anomaly_flag=1
+               then 1 else 0 end)
+               as anomaly_groups,
+
+           sum(case when missing(anomaly_flag)
+               then 1 else 0 end)
+               as insufficient_groups,
+
+           sum(case when performance_status=
+               'Below Benchmark'
+               then 1 else 0 end)
+               as below_benchmark_groups,
+
+           sum(case when review_priority='High'
+               then 1 else 0 end)
+               as high_priority_groups,
+
+           sum(case when review_priority='Medium'
+               then 1 else 0 end)
+               as medium_priority_groups,
+
+           case
+               when count(anomaly_flag)>0
+               then sum(anomaly_flag)*100 /
+                    count(anomaly_flag)
+               else .
+           end as anomaly_rate format=8.2
+
+    from tl.trade_final
+
+    group by market
+
+    order by anomaly_rate desc;
+
+quit;
+
+title 'TradeLens Market Risk Summary';
+
+proc print data=tl.risk_summary noobs;
+run;
+
+title;
+proc sql;
+
+    create table tl.monthly_risk as
+
+    select report_month,
+
+           market,
+
+           count(*) as total_groups,
+
+           count(anomaly_flag)
+               as evaluated_groups,
+
+           sum(case when anomaly_flag=1
+               then 1 else 0 end)
+               as anomaly_groups,
+
+           sum(case when review_priority='High'
+               then 1 else 0 end)
+               as high_priority_groups,
+
+           case
+               when count(anomaly_flag)>0
+               then sum(anomaly_flag)*100 /
+                    count(anomaly_flag)
+               else .
+           end as anomaly_rate format=8.2
+
+    from tl.trade_final
+
+    group by report_month, market
+
+    order by market, report_month;
+
+quit;
+
+title 'TradeLens Monthly Risk Summary';
+
+proc print data=tl.monthly_risk noobs;
+run;
+
+title;
+proc sql;
+
+    create table tl.order_type_risk as
+
+    select order_type_name,
+
+           count(*) as total_groups,
+
+           count(anomaly_flag)
+               as evaluated_groups,
+
+           mean(execution_time_ms)
+               as avg_execution_ms format=12.3,
+
+           median(execution_time_ms)
+               as median_execution_ms format=12.3,
+
+           sum(case when anomaly_flag=1
+               then 1 else 0 end)
+               as anomaly_groups,
+
+           sum(case when review_priority='High'
+               then 1 else 0 end)
+               as high_priority_groups,
+
+           case
+               when count(anomaly_flag)>0
+               then sum(anomaly_flag)*100 /
+                    count(anomaly_flag)
+               else .
+           end as anomaly_rate format=8.2
+
+    from tl.trade_final
+
+    group by order_type_name;
+
+quit;
+
+title 'TradeLens Order Type Risk Summary';
+
+proc print data=tl.order_type_risk noobs;
+run;
+
+title;
+proc sql;
+
+    create table tl.investigation_report as
+
+    select market,
+           report_month,
+           stock_category,
+           order_category,
+           order_type_name,
+
+           execution_time_ms,
+           peer_median_ms,
+           execution_gap_ms,
+
+           quote_or_better_pct,
+           quality_gap_pct,
+
+           threshold_ms,
+           excess_time_ms,
+
+           anomaly_status,
+           performance_status,
+           review_priority,
+
+           case
+               when review_priority='High'
+               then 1
+
+               when review_priority='Medium'
+               then 2
+
+               else 3
+           end as priority_rank
+
+    from tl.trade_final
+
+    where review_priority in ('High','Medium')
+
+    order by priority_rank,
+             excess_time_ms desc,
+             execution_gap_ms desc;
+
+quit;
+
+title 'TradeLens Priority Investigation Report';
+
+proc print data=tl.investigation_report(obs=15)
+    noobs;
+
+run;
+
+title;
+title 'TradeLens Market Anomaly Rates';
+
+proc sgplot data=tl.risk_summary;
+
+    hbar market /
+
+        response=anomaly_rate
+
+        stat=sum
+
+        categoryorder=respdesc
+
+        datalabel
+
+        fillattrs=(color=CX0D9488);
+
+    xaxis label='Anomaly Rate (%)';
+
+    yaxis label='Market Centre';
+
+run;
+
+title;
+title 'TradeLens Monthly Anomaly Trends';
+
+proc sgplot data=tl.monthly_risk;
+
+    series x=report_month
+           y=anomaly_rate /
+
+           group=market
+
+           markers
+
+           lineattrs=(thickness=2);
+
+    xaxis label='Reporting Month'
+          interval=month;
+
+    yaxis label='Anomaly Rate (%)';
+
+    format report_month monyy7.;
+
+run;
+
+title;
+title 'Step 13 Final Verification';
+
+proc sql;
+
+    select count(*) as final_analysis_records
+    from tl.trade_final;
+
+    select count(*) as markets_analysed
+    from tl.risk_summary;
+
+    select count(*) as monthly_risk_records
+    from tl.monthly_risk;
+
+    select count(*) as order_types_analysed
+    from tl.order_type_risk;
+
+    select count(*) as investigation_records
+    from tl.investigation_report;
+
+    select sum(total_groups)
+        as total_groups_verified
+    from tl.risk_summary;
+
+    select sum(anomaly_groups)
+        as total_anomalies
+    from tl.risk_summary;
+
+    select sum(below_benchmark_groups)
+        as total_below_benchmark
+    from tl.risk_summary;
+
+    select sum(high_priority_groups)
+        as total_high_priority
+    from tl.risk_summary;
+
+quit;
+
+title;

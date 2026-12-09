@@ -1,0 +1,359 @@
+%let root=/home/u64603636/TradeLens;
+
+libname tl "&root./processed";
+
+ods graphics on;
+data tl.trade_analysis;
+
+    set tl.trade_clean;
+
+    where is_aggregate=0;
+
+run;
+title 'TradeLens Descriptive Statistics';
+
+proc means data=tl.trade_analysis
+    n nmiss mean median std min max
+    maxdec=4;
+
+    var execution_time_ms
+        quote_or_better_pct
+        price_improvement_pct
+        effective_spread_pct;
+
+run;
+
+title;
+title 'Execution Performance by Order Type';
+
+proc means data=tl.trade_analysis
+    n mean median std min max
+    maxdec=4;
+
+    class order_type_name;
+
+    var execution_time_ms
+        quote_or_better_pct
+        price_improvement_pct;
+
+run;
+
+title;
+title 'TradeLens Category Distribution';
+
+proc freq data=tl.trade_analysis;
+
+    tables market
+           order_type_name
+           stock_category
+           order_category
+           / nocum;
+
+run;
+
+title;
+title 'Original Execution Time Distribution';
+
+proc sgplot data=tl.trade_analysis;
+
+    histogram execution_time_ms;
+
+    density execution_time_ms /
+        type=kernel;
+
+    xaxis label='Execution Time (ms)';
+
+    yaxis label='Percentage of Reporting Groups';
+
+run;
+
+title;
+title 'Log Transformed Execution Time';
+
+proc sgplot data=tl.trade_analysis;
+
+    histogram log_execution_time;
+
+    density log_execution_time /
+        type=kernel;
+
+    xaxis label='Log Execution Time';
+
+run;
+
+title;
+title 'Market Order Execution Time by Exchange';
+
+proc sgplot data=tl.trade_analysis;
+
+    where OrderType='M';
+
+    vbox log_execution_time /
+        category=market;
+
+    xaxis label='Market Centre';
+
+    yaxis label='Log Execution Time';
+
+run;
+
+title;
+title 'TradeLens Spearman Correlation Analysis';
+
+proc sort data=tl.trade_analysis
+    out=work.correlation_data;
+
+    by OrderType;
+
+run;
+
+proc corr data=work.correlation_data
+    spearman nosimple;
+
+    by OrderType;
+
+    var AvgOrderSize
+        execution_time_ms
+        quote_or_better_pct
+        price_improvement_pct
+        effective_spread_pct;
+
+run;
+
+title;
+
+
+proc sql;
+
+    create table tl.market_performance as
+
+    select market,
+
+           count(*) as reporting_groups,
+
+           mean(execution_time_ms)
+               as avg_execution_ms format=12.3,
+
+           mean(quote_or_better_pct)
+               as avg_quote_or_better format=8.2,
+
+           mean(price_improvement_pct)
+               as avg_price_improvement format=8.2,
+
+           mean(effective_spread_pct)
+               as avg_effective_spread format=12.4
+
+    from tl.trade_analysis
+
+    where OrderType='M'
+      and Sp500='Y'
+      and OrderSize=1000
+
+    group by market
+
+    order by avg_execution_ms;
+
+quit;
+
+title 'Comparable Market Performance';
+
+proc print data=tl.market_performance noobs;
+run;
+
+title;
+proc sql;
+
+    create table tl.monthly_performance as
+
+    select report_month,
+           market,
+           OrderType,
+           Sp500,
+           OrderSize,
+           order_category,
+           execution_time_ms,
+           quote_or_better_pct,
+           price_improvement_pct
+
+    from tl.trade_analysis
+
+    order by market,
+             OrderType,
+             Sp500,
+             OrderSize,
+             report_month;
+
+quit;
+title 'Monthly Execution Performance';
+
+proc sgplot data=tl.monthly_performance;
+
+    where OrderType='M'
+      and Sp500='Y'
+      and OrderSize=1000;
+
+    series x=report_month
+           y=execution_time_ms /
+           group=market
+           markers
+           lineattrs=(thickness=2);
+
+    xaxis label='Reporting Month'
+          interval=month;
+
+    yaxis label='Execution Time (ms)';
+
+    format report_month monyy7.;
+
+run;
+
+title;
+proc means data=tl.trade_analysis
+    nway noprint;
+
+    class RptDate
+          OrderType
+          Sp500
+          OrderSize;
+
+    var execution_time_ms
+        quote_or_better_pct;
+
+    output out=tl.peer_benchmark
+        (drop=_TYPE_ _FREQ_)
+
+        n=peer_count quality_count
+
+        median=peer_median_ms
+               peer_median_quote;
+
+run;
+proc sql;
+
+    create table tl.benchmark_analysis as
+
+    select a.*,
+
+           b.peer_count,
+           b.quality_count,
+           b.peer_median_ms,
+           b.peer_median_quote,
+
+           case
+               when b.peer_count >= 3
+               then a.execution_time_ms -
+                    b.peer_median_ms
+               else .
+           end as execution_gap_ms
+               format=12.4,
+
+           case
+               when b.quality_count >= 3
+               then a.quote_or_better_pct -
+                    b.peer_median_quote
+               else .
+           end as quality_gap_pct
+               format=12.4
+
+    from tl.trade_analysis as a
+
+    left join tl.peer_benchmark as b
+
+    on a.RptDate=b.RptDate
+
+    and a.OrderType=b.OrderType
+
+    and a.Sp500=b.Sp500
+
+    and a.OrderSize=b.OrderSize;
+
+quit;
+data tl.benchmark_analysis;
+
+    set tl.benchmark_analysis;
+
+    length performance_status $35;
+
+    if missing(execution_gap_ms)
+       or missing(quality_gap_pct)
+
+    then performance_status=
+        'Insufficient Benchmark Data';
+
+    else if execution_gap_ms <= 0
+        and quality_gap_pct >= 0
+
+    then performance_status=
+        'Above Benchmark';
+
+    else if execution_gap_ms > 0
+        and quality_gap_pct < 0
+
+    then performance_status=
+        'Below Benchmark';
+
+    else performance_status=
+        'Mixed Performance';
+
+run;
+title 'TradeLens Benchmark Performance Summary';
+
+proc freq data=tl.benchmark_analysis;
+
+    tables market*performance_status /
+        norow nocol nopercent;
+
+run;
+
+title;
+proc sql;
+
+    create table tl.underperforming_groups as
+
+    select market,
+           report_month,
+           order_category,
+           order_type_name,
+           stock_category,
+           execution_time_ms,
+           peer_median_ms,
+           execution_gap_ms,
+           quality_gap_pct,
+           performance_status
+
+    from tl.benchmark_analysis
+
+    where performance_status=
+          'Below Benchmark'
+
+    order by execution_gap_ms desc;
+
+quit;
+
+title 'Top 10 Categories Requiring Review';
+
+proc print data=tl.underperforming_groups(obs=10) noobs;
+run;
+title;
+title 'Step 11 Final Verification';
+
+proc sql;
+
+    select count(*) as analysis_records
+    from tl.trade_analysis;
+
+    select count(*) as benchmark_records
+    from tl.benchmark_analysis;
+
+    select count(*) as below_benchmark_records
+    from tl.benchmark_analysis
+    where performance_status='Below Benchmark';
+
+    select count(*) as insufficient_data_records
+    from tl.benchmark_analysis
+    where performance_status=
+          'Insufficient Benchmark Data';
+
+quit;
+
+title;

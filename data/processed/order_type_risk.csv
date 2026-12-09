@@ -1,0 +1,3 @@
+order_type_name,total_groups,evaluated_groups,avg_execution_ms,median_execution_ms,anomaly_groups,high_priority_groups,anomaly_rate
+Market Order,170,170,138.211,0.695,14,9,8.24
+Marketable Limit Order,240,240,54878.304,16282.719,0,0,0.00

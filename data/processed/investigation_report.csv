@@ -1,0 +1,83 @@
+market,report_month,stock_category,order_category,order_type_name,execution_time_ms,peer_median_ms,execution_gap_ms,quote_or_better_pct,quality_gap_pct,threshold_ms,excess_time_ms,anomaly_status,performance_status,review_priority,priority_rank
+american,2026-10-01,Non S&P 500,$200K and above,Market Order,111.901007,4.534343,107.3667,21.2944,-8.8526,17.335783134,94.565223866,Slow execution outlier,Below Benchmark,High,1
+nyse,2026-09-01,Non S&P 500,$10K - $20K,Market Order,14.952607,1.739942,13.2127,48.6449,-10.5071,4.4337575506,10.518849449,Slow execution outlier,Below Benchmark,High,1
+nyse,2026-09-01,Non S&P 500,$5K - $10K,Market Order,13.412414,0.657924,12.7545,61.63,-21.4340,4.1574080267,9.2550059733,Slow execution outlier,Below Benchmark,High,1
+american,2026-08-01,Non S&P 500,$5K - $10K,Market Order,9.586802,1.2551935,8.3316,38.9797,-31.6256,4.1574080267,5.4293939733,Slow execution outlier,Below Benchmark,High,1
+nyse,2026-09-01,S&P 500,$5K - $10K,Market Order,5.933878,0.280358,5.6535,95.1907,-3.5062,0.6274330269,5.3064449731,Slow execution outlier,Below Benchmark,High,1
+nyse,2026-09-01,S&P 500,Under $250,Market Order,2.135978,0.2206825,1.9153,98.4412,-1.3717,0.5757853757,1.5601926243,Slow execution outlier,Below Benchmark,High,1
+american,2026-08-01,Non S&P 500,$10K - $20K,Market Order,5.172049,2.382088,2.7900,37.6627,-16.3226,4.4337575506,0.7382914494,Slow execution outlier,Below Benchmark,High,1
+american,2026-10-01,S&P 500,$250 - $1K,Market Order,0.752093,0.053325,0.6988,99.711,-0.1327,0.4117483083,0.3403446917,Slow execution outlier,Below Benchmark,High,1
+american,2026-08-01,S&P 500,$5K - $10K,Market Order,0.641096,0.136646,0.5045,87.8049,-9.3329,0.6274330269,0.0136629731,Slow execution outlier,Below Benchmark,High,1
+nyse,2026-10-01,Non S&P 500,$250 - $1K,Market Order,18242.442021,3.4872425,18238.9548,94.3682,2.1422,949.97344032,17292.468581,Slow execution outlier,Mixed Performance,Medium,2
+american,2026-10-01,Non S&P 500,$50K - $200K,Market Order,2582.283221,1.928165,2580.3551,71.4012,2.2861,224.94855114,2357.3346699,Slow execution outlier,Mixed Performance,Medium,2
+american,2026-09-01,S&P 500,$10K - $20K,Market Order,0.591956,0.228104,0.3639,98.7879,2.1937,0.3697541744,0.2222018256,Slow execution outlier,Mixed Performance,Medium,2
+american,2026-08-01,S&P 500,$1K - $5K,Market Order,0.561857,0.156951,0.4049,100,0.0000,0.3998928191,0.1619641809,Slow execution outlier,Mixed Performance,Medium,2
+american,2026-08-01,S&P 500,$250 - $1K,Market Order,0.486252,0.1161305,0.3701,100,0.1198,0.4117483083,0.0745036917,Slow execution outlier,Mixed Performance,Medium,2
+american,2026-10-01,Non S&P 500,$200K and above,Marketable Limit Order,1288431.4564,51229.818567,1237201.6379,34.7396,-43.6488,142656687.74,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$5K - $10K,Marketable Limit Order,233579.67397,58407.613419,175172.0606,93.375,-3.0967,10125000.734,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$10K - $20K,Marketable Limit Order,166317.99981,49636.238383,116681.7614,88.1749,-8.0610,1892059.7462,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$10K - $20K,Marketable Limit Order,246847.69654,146489.75748,100357.9391,96.6115,-1.2201,1892059.7462,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$1K - $5K,Marketable Limit Order,196328.13718,97352.148788,98975.9884,93.65,-2.4541,3137372.1995,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,Non S&P 500,$1K - $5K,Marketable Limit Order,158610.54464,68286.756212,90323.7884,95.4737,-1.3421,3137372.1995,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,Non S&P 500,$5K - $10K,Marketable Limit Order,138034.00334,51288.438409,86745.5649,93.6331,-3.9906,10125000.734,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$20K - $50K,Marketable Limit Order,142391.98187,57223.846315,85168.1356,90.4371,-6.7974,1566441.6431,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-09-01,Non S&P 500,$200K and above,Marketable Limit Order,90069.629519,16932.096184,73137.5333,78.9541,-3.4505,142656687.74,0,Not flagged,Below Benchmark,Medium,2
+texas,2026-08-01,Non S&P 500,Under $250,Marketable Limit Order,164225.92064,97667.729737,66558.1909,96.2141,-0.6368,975789.69984,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$1K - $5K,Marketable Limit Order,130059.72014,68383.950607,61675.7695,91.2032,-8.1817,3137372.1995,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$250 - $1K,Marketable Limit Order,164739.10671,108928.53958,55810.5671,96.4473,-2.0345,1317801.6222,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,Non S&P 500,$50K - $200K,Marketable Limit Order,186745.92049,134823.46345,51922.4570,91.8403,-2.5948,4720943.5596,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$5K - $10K,Marketable Limit Order,109443.43616,59666.887689,49776.5485,95.2014,-3.8757,10125000.734,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$50K - $200K,Marketable Limit Order,178170.40509,145433.11247,32737.2926,79.3321,-12.4980,4720943.5596,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,Non S&P 500,$10K - $20K,Marketable Limit Order,145429.07722,116199.04485,29230.0324,95.7374,-1.4528,1892059.7462,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,Non S&P 500,$20K - $50K,Marketable Limit Order,159109.84453,138187.93406,20921.9105,93.6953,-4.6933,1566441.6431,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-10-01,S&P 500,$200K and above,Marketable Limit Order,16354.066584,580.430268,15773.6363,57.8268,-0.1320,5029866.8258,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,Non S&P 500,Under $250,Marketable Limit Order,79311.849024,66169.573259,13142.2758,95.9422,-1.4719,975789.69984,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$20K - $50K,Marketable Limit Order,221252.78516,208926.50056,12326.2846,87.5791,-6.6915,1566441.6431,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,S&P 500,$5K - $10K,Marketable Limit Order,18058.481652,6396.539232,11661.9424,97.6018,-1.1542,391254.83458,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$50K - $200K,Marketable Limit Order,79378.527284,71382.814521,7995.7128,82.125,-12.9133,4720943.5596,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-08-01,S&P 500,$200K and above,Marketable Limit Order,8107.402405,162.091726,7945.3107,54.3073,-2.5031,5029866.8258,0,Not flagged,Below Benchmark,Medium,2
+national,2026-09-01,S&P 500,$50K - $200K,Marketable Limit Order,16211.371703,9387.735893,6823.6358,71.6099,-19.7139,92334967.568,0,Not flagged,Below Benchmark,Medium,2
+national,2026-09-01,S&P 500,$20K - $50K,Marketable Limit Order,12888.238348,8170.458565,4717.7798,91.8428,-4.7130,2424499.2487,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,S&P 500,$1K - $5K,Marketable Limit Order,15223.431905,11310.571799,3912.8601,98.6102,-0.3575,195831.68613,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,S&P 500,$250 - $1K,Marketable Limit Order,3137.299583,558.006141,2579.2934,98.8083,-0.7118,58591019.158,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-09-01,S&P 500,$250 - $1K,Marketable Limit Order,3305.424936,1084.100163,2221.3248,98.8969,-0.5287,58591019.158,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-09-01,S&P 500,Under $250,Marketable Limit Order,2058.391674,303.339028,1755.0526,99.5123,-0.1505,353583.01987,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-09-01,Non S&P 500,Under $250,Market Order,1388.099562,3.483355,1384.6162,91.8633,-7.3271,2036.5416494,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,S&P 500,$5K - $10K,Marketable Limit Order,6464.036203,5295.127688,1168.9085,98.6121,-0.4072,391254.83458,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,S&P 500,Under $250,Marketable Limit Order,1727.38302,560.58235,1166.8007,99.2954,-0.2085,353583.01987,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-09-01,S&P 500,Under $250,Marketable Limit Order,1062.475857,303.339028,759.1368,99.4036,-0.2592,353583.01987,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-08-01,Non S&P 500,Under $250,Market Order,419.613409,11.5083965,408.1050,94.722,-1.1542,2036.5416494,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-08-01,S&P 500,Under $250,Marketable Limit Order,1121.994741,879.070661,242.9241,99.4229,-0.0057,353583.01987,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,S&P 500,$5K - $10K,Marketable Limit Order,7431.188224,7323.960614,107.2276,98.7342,-0.4467,391254.83458,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$20K - $50K,Market Order,48.412146,4.568322,43.8438,45.3985,-6.2252,63.555244762,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-08-01,S&P 500,Under $250,Marketable Limit Order,912.956875,879.070661,33.8862,99.3867,-0.0419,353583.01987,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-09-01,Non S&P 500,$1K - $5K,Market Order,35.531832,7.281277,28.2506,68.0222,-17.4444,273.88884881,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-09-01,Non S&P 500,$250 - $1K,Market Order,20.234156,0.651257,19.5829,82.9665,-12.2082,949.97344032,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,$50K - $200K,Market Order,24.581654,10.0365705,14.5451,57.93,-5.1355,224.94855114,0,Not flagged,Below Benchmark,Medium,2
+american,2026-08-01,Non S&P 500,Under $250,Market Order,22.396655,11.5083965,10.8883,88.8346,-7.0416,2036.5416494,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,Non S&P 500,Under $250,Market Order,12.51648,2.360554,10.1559,97.7787,-0.0137,2036.5416494,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-09-01,Non S&P 500,Under $250,Market Order,11.529213,3.483355,8.0459,97.4035,-1.7869,2036.5416494,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,Non S&P 500,$20K - $50K,Market Order,7.579583,3.911411,3.6682,52.0872,-15.6897,63.555244762,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$20K - $50K,Market Order,7.184897,3.911411,3.2735,57.5623,-10.2147,63.555244762,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$250 - $1K,Market Order,6.156947,3.4872425,2.6697,88.9588,-3.2672,949.97344032,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-09-01,Non S&P 500,$50K - $200K,Market Order,14.684761,12.155458,2.5293,51.9202,-2.6150,224.94855114,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-08-01,S&P 500,$200K and above,Market Order,4.284666,1.826741,2.4579,41.2804,-22.5091,6.7213835943,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-09-01,Non S&P 500,$5K - $10K,Market Order,2.77253,0.657924,2.1146,59.2512,-23.8128,4.1574080267,0,Not flagged,Below Benchmark,Medium,2
+national,2026-08-01,Non S&P 500,$1K - $5K,Market Order,11.079351,9.0683735,2.0110,70.5387,-8.3347,273.88884881,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-08-01,Non S&P 500,$250 - $1K,Market Order,3.037898,2.011084,1.0268,90.3978,-1.1477,949.97344032,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,Non S&P 500,$5K - $10K,Market Order,1.548084,0.677941,0.8701,60.3939,-18.2100,4.1574080267,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,S&P 500,$20K - $50K,Market Order,0.74777,0.308323,0.4394,77.5862,-12.6722,1.2363234596,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-08-01,Non S&P 500,$5K - $10K,Market Order,1.598385,1.2551935,0.3432,59.9241,-10.6812,4.1574080267,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-10-01,S&P 500,$200K and above,Market Order,2.736709,2.428451,0.3083,36.0715,-21.2139,6.7213835943,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,Non S&P 500,$1K - $5K,Market Order,0.729753,0.504185,0.2256,70.4563,-17.9622,273.88884881,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-10-01,S&P 500,$50K - $200K,Market Order,0.859971,0.721698,0.1383,70.2837,-5.1961,0.9404115895,0,Not flagged,Below Benchmark,Medium,2
+american,2026-09-01,S&P 500,$20K - $50K,Market Order,0.476293,0.398928,0.0774,86.579,-3.5142,1.2363234596,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-08-01,S&P 500,$1K - $5K,Market Order,0.203366,0.156951,0.0464,98.3726,-1.6274,0.3998928191,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-10-01,Non S&P 500,$5K - $10K,Market Order,0.710684,0.677941,0.0327,76.9282,-1.6757,4.1574080267,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-08-01,S&P 500,$250 - $1K,Market Order,0.145883,0.1161305,0.0298,98.6697,-1.2105,0.4117483083,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$10K - $20K,Market Order,2.16657,2.137925,0.0286,55.7645,-3.3285,4.4337575506,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-09-01,S&P 500,$5K - $10K,Market Order,0.303567,0.280358,0.0232,97.3937,-1.3032,0.6274330269,0,Not flagged,Below Benchmark,Medium,2
+arca,2026-10-01,S&P 500,$250 - $1K,Market Order,0.075971,0.053325,0.0226,99.5155,-0.3282,0.4117483083,0,Not flagged,Below Benchmark,Medium,2
+american,2026-10-01,Non S&P 500,$1K - $5K,Market Order,0.51209,0.504185,0.0079,87.5626,-0.8559,273.88884881,0,Not flagged,Below Benchmark,Medium,2
+nyse,2026-09-01,S&P 500,$1K - $5K,Market Order,0.137623,0.1344215,0.0032,98.841,-0.5795,0.3998928191,0,Not flagged,Below Benchmark,Medium,2
+national,2026-08-01,S&P 500,$20K - $50K,Marketable Limit Order,3862.336734,3862.336734,0.0000,89.4011,-4.2242,2424499.2487,0,Not flagged,Below Benchmark,Medium,2

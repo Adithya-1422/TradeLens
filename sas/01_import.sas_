@@ -1,0 +1,140 @@
+%let root = /home/u64603636/TradeLens;
+
+proc import
+    datafile="&root./raw/nyse_202610.csv"
+    out=work.sample
+    dbms=csv
+    replace;
+    getnames=yes;
+    guessingrows=max;
+run;
+
+proc print data=work.sample(obs=10);
+run;
+
+proc contents data=work.sample;
+run;
+libname tl "&root./processed";
+
+%macro import_file(market, month);
+
+    data work.&market._&month;
+
+        length DsgntParticipant $4
+               RprtEntityCd $20
+               Sp500 $1
+               OrderType $2
+               market $15
+               source_file $50;
+
+        infile "&root./raw/&market._&month..csv"
+            dsd dlm=','
+            firstobs=2
+            truncover
+            lrecl=32767;
+
+        input DsgntParticipant :$4.
+              RprtEntityCd :$20.
+              RptDate
+              Sp500 :$1.
+              OrderSize
+              OrderType :$2.
+              AvgOrderQty
+              AvgOrderSize
+              ExctdOrderMidPtAvg
+              PctExctdAtQuotOrBetter
+              PctExctdPI
+              WghtdAvgPctPI
+              AvgEffctvSprdPct
+              AvgPctQuotSprd
+              AvgEFQPct
+              AvgRealSprdPct15sec
+              AvgRealSprdPct1min
+              WghtdAvgExctnTime;
+
+        market = "&market";
+        source_file = "&market._&month..csv";
+
+    run;
+
+%mend;
+%macro import_all;
+
+    %local i j market month;
+
+    %do i=1 %to 5;
+
+        %let market=%scan(
+            nyse american arca national texas,
+            &i
+        );
+
+        %do j=8 %to 10;
+
+            %let month=2026%sysfunc(putn(&j,z2.));
+
+            %import_file(&market,&month);
+
+        %end;
+
+    %end;
+
+%mend;
+
+%import_all;
+data tl.trade_raw;
+
+    set work.nyse_202608
+        work.nyse_202609
+        work.nyse_202610
+
+        work.american_202608
+        work.american_202609
+        work.american_202610
+
+        work.arca_202608
+        work.arca_202609
+        work.arca_202610
+
+        work.national_202608
+        work.national_202609
+        work.national_202610
+
+        work.texas_202608
+        work.texas_202609
+        work.texas_202610;
+
+run;
+
+proc contents data=tl.trade_raw;
+run;
+
+proc sql;
+
+    select market,
+           RptDate,
+           count(*) as records
+    from tl.trade_raw
+    group by market, RptDate;
+
+quit;
+proc print data=tl.trade_raw;
+
+    where market='nyse'
+      and RptDate=202610
+      and Sp500='Y'
+      and OrderSize=0
+      and OrderType='M';
+
+    var PctExctdAtQuotOrBetter
+        PctExctdPI
+        AvgEffctvSprdPct
+        AvgEFQPct
+        WghtdAvgExctnTime;
+
+run;
+
+proc sql;
+    select count(*) as total_records
+    from tl.trade_raw;
+quit;

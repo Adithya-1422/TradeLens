@@ -1,0 +1,156 @@
+%let root=/home/u64603636/TradeLens;
+
+libname tl "&root./processed";
+/* STEP 14: DATA EXPORT */
+
+proc export data=tl.trade_final
+
+    outfile="&root./processed/trade_final.csv"
+
+    dbms=csv
+    replace;
+
+run;
+proc export data=tl.risk_summary
+
+    outfile="&root./processed/risk_summary.csv"
+
+    dbms=csv
+    replace;
+
+run;
+proc export data=tl.monthly_risk
+
+    outfile="&root./processed/monthly_risk.csv"
+
+    dbms=csv
+    replace;
+
+run;
+proc export data=tl.order_type_risk
+
+    outfile="&root./processed/order_type_risk.csv"
+
+    dbms=csv
+    replace;
+
+run;
+proc export data=tl.investigation_report
+
+    outfile="&root./processed/investigation_report.csv"
+
+    dbms=csv
+    replace;
+
+run;
+proc export data=tl.detected_anomalies
+
+    outfile="&root./processed/detected_anomalies.csv"
+
+    dbms=csv
+    replace;
+
+run;
+proc export data=tl.market_performance
+
+    outfile="&root./processed/market_performance.csv"
+
+    dbms=csv
+    replace;
+
+run;proc sql;
+
+    create table tl.data_quality_summary as
+
+    select 'Raw Records' as metric length=35,
+           count(*) as record_count
+    from tl.trade_raw
+
+    union all
+
+    select 'Valid Records',
+           count(*)
+    from tl.trade_valid
+
+    union all
+
+    select 'Invalid Records',
+           count(*)
+    from tl.invalid_records
+
+    union all
+
+    select 'Duplicate Groups',
+           count(*)
+    from tl.duplicate_keys
+
+    union all
+
+    select 'Cleaned Records',
+           count(*)
+    from tl.trade_clean
+
+    union all
+
+    select 'Aggregate Records',
+           count(*)
+    from tl.trade_clean
+    where is_aggregate=1
+
+    union all
+
+    select 'Analysis Records',
+           count(*)
+    from tl.trade_analysis
+
+    union all
+
+    select 'Missing Metric Records',
+           count(*)
+    from tl.trade_analysis
+    where missing_metrics > 0;
+
+quit;
+
+proc export data=tl.data_quality_summary
+
+    outfile="&root./processed/data_quality_summary.csv"
+
+    dbms=csv
+    replace;
+
+run;
+
+title 'TradeLens Data Quality Summary';
+
+proc print data=tl.data_quality_summary noobs;
+run;
+
+title;
+
+%macro check_export(file);
+
+    %if %sysfunc(fileexist(
+        &root./processed/&file..csv
+    )) %then %do;
+
+        %put NOTE: EXPORT VERIFIED - &file..csv;
+
+    %end;
+
+    %else %do;
+
+        %put ERROR: EXPORT FAILED - &file..csv;
+
+    %end;
+
+%mend;
+
+%check_export(trade_final);
+%check_export(risk_summary);
+%check_export(monthly_risk);
+%check_export(order_type_risk);
+%check_export(investigation_report);
+%check_export(detected_anomalies);
+%check_export(market_performance);
+%check_export(data_quality_summary);
